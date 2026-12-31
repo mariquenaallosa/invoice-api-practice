@@ -8,6 +8,23 @@ porque permite demostrar el camino completo de un servicio real sin agregar comp
 artificial: capa de datos, reglas de negocio, validación, manejo de errores, tests,
 contenedores, pipeline e infraestructura declarativa.
 
+## Resumen técnico
+
+| Aspecto | Implementación |
+| --- | --- |
+| API | FastAPI, Pydantic, OpenAPI |
+| Persistencia | PostgreSQL, SQLAlchemy 2, Alembic |
+| Diseño | Capas HTTP, servicios, repositorios y modelos; errores de dominio |
+| Calidad | Tests unitarios e integración, Ruff, GitHub Actions |
+| Infraestructura | Docker Compose y Terraform contra un emulador local de AWS |
+
+**Decisiones para discutir en una entrevista:** reglas de unicidad respaldadas por la base de datos, validación de montos y fechas, separación de los contratos HTTP respecto de los modelos ORM, manejo consistente de errores y migraciones separadas del proceso de la API.
+
+**Inicio rápido:** con Python 3.12, uv y Docker, ejecutar `make install`, `make dev` y `make dev-api`. La documentación interactiva está en http://localhost:8010/docs. Ver los requisitos y comandos completos más abajo.
+
+La infraestructura AWS está emulada; no se presenta como un despliegue real en AWS ni como un sistema productivo.
+
+
 ---
 
 ## 1. Qué problema resuelve
